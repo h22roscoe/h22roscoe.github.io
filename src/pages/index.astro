@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+
+const projects = [
+  { name: "glurve", url: "https://github.com/h22roscoe/glurve", desc: "Curve Fever in Gleam" },
+  { name: "hurve", url: "https://github.com/h22roscoe/hurve", desc: "Curve Fever in Haskell" },
+  { name: "crossword-solver", url: "https://github.com/h22roscoe/crossword-solver", desc: "Cryptic crossword solver (Masters project)" },
+  { name: "multipaxos", url: "https://github.com/h22roscoe/multipaxos", desc: "Multi-Paxos in Erlang" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Harry Roscoe</title>
+    <meta name="description" content="Harry's corner of the internet." />
+  </head>
+  <body>
+    <main>
+      <p><span class="prompt">harry@london ~ $</span> whoami</p>
+      <p>Harry. Software engineer in London.</p>
+
+      <p><span class="prompt">harry@london ~ $</span> ls projects/</p>
+      <ul>
+        {projects.map((p) => (
+          <li><a href={p.url}>{p.name}</a> <span class="dim">— {p.desc}</span></li>
+        ))}
+      </ul>
+
+      <p><span class="prompt">harry@london ~ $</span> cat links.txt</p>
+      <p><a href="https://github.com/h22roscoe">github.com/h22roscoe</a></p>
+
+      <p><span class="prompt">harry@london ~ $</span> <span class="cursor" aria-hidden="true"></span></p>
+    </main>
+  </body>
+</html>

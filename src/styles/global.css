@@ -1,0 +1,39 @@
+:root {
+  --bg: #0d1117;
+  --fg: #c9d1d9;
+  --dim: #6e7681;
+  --accent: #7ee787;
+  --link: #79c0ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+main { max-width: 72ch; margin: 0 auto; padding: 4rem 1.5rem; }
+
+.prompt { color: var(--accent); }
+.dim { color: var(--dim); }
+a { color: var(--link); }
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--fg);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
