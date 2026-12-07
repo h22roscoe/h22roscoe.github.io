@@ -1,59 +1,48 @@
 ---
 import Base from "../layouts/Base.astro";
+import { whoami, experience, projects, links } from "../data/site";
 
-const projects = [
-  { name: "glurve", url: "https://github.com/h22roscoe/glurve", desc: "Curve Fever in Gleam" },
-  { name: "hurve", url: "https://github.com/h22roscoe/hurve", desc: "Curve Fever in Haskell" },
-  { name: "crossword-solver", url: "https://github.com/h22roscoe/crossword-solver", desc: "Cryptic crossword solver (Masters project)" },
-  { name: "multipaxos", url: "https://github.com/h22roscoe/multipaxos", desc: "Multi-Paxos in Erlang" },
-];
-
-const experience = [
-  {
-    when: "Sep 2025 – now",
-    where: "Artificial Labs",
-    role: "Senior Haskell Engineer",
-    blurb: ["Writing Haskell at a London insurtech."],
-  },
-  {
-    when: "Jul 2018 – Aug 2025",
-    where: "Unlikely AI",
-    role: "Founding engineer → Senior Software Engineer",
-    blurb: [
-      "Employee #1 at a stealth deep-tech startup, joining straight out of my Masters. Helped it grow to 60+ people and raise $20M.",
-      "Built core parts of its accurate, trustworthy and explainable neurosymbolic AI platform: the reasoning engine, natural-language translation services and the infrastructure underneath.",
-      "Also built the solving engine and OCR scanning behind Crossword Genius, and shipped its Android app.",
-    ],
-  },
-  {
-    when: "2014 – 2018",
-    where: "Imperial College London",
-    role: "MEng Computing, First Class",
-    blurb: ["Masters project: a cryptic crossword clue solver, later part of a published paper."],
-  },
-];
+const prompt = "harry@london ~ $";
 ---
 <Base>
-      <p><span class="prompt">harry@london ~ $</span> whoami</p>
-      <p>Harry Roscoe. Senior Haskell engineer in London.</p>
+  <div id="term" class="term">
+    <div id="history">
+      <section class="block">
+        <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">whoami</span></p>
+        <div class="out"><p>{whoami}</p></div>
+      </section>
 
-      <p><span class="prompt">harry@london ~ $</span> cat experience.txt</p>
-      {experience.map((e) => (
-        <section class="job">
-          <p><span class="dim">{e.when}</span> <strong>{e.where}</strong> <span class="dim">· {e.role}</span></p>
-          {e.blurb.map((b) => <p class="blurb">{b}</p>)}
-        </section>
-      ))}
+      <section class="block">
+        <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">cat experience.txt</span></p>
+        <div class="out">
+          {experience.map((e) => (
+            <div class="job">
+              <p><span class="dim">{e.when}</span> <strong>{e.where}</strong> <span class="dim">· {e.role}</span></p>
+              {e.blurb.map((b) => <p class="blurb">{b}</p>)}
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <p><span class="prompt">harry@london ~ $</span> ls projects/</p>
-      <ul>
-        {projects.map((p) => (
-          <li><a href={p.url}>{p.name}</a> <span class="dim">— {p.desc}</span></li>
-        ))}
-      </ul>
+      <section class="block">
+        <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">ls projects/</span></p>
+        <div class="out">
+          <ul>
+            {projects.map((p) => (
+              <li><a href={p.url}>{p.name}</a> <span class="dim">— {p.desc}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <p><span class="prompt">harry@london ~ $</span> cat links.txt</p>
-      <p><a href="https://github.com/h22roscoe">github.com/h22roscoe</a><br /><a href="https://www.linkedin.com/in/harryroscoe/">linkedin.com/in/harryroscoe</a><br /><a href="/cv">cv</a></p>
+      <section class="block">
+        <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">cat links.txt</span></p>
+        <div class="out">
+          <p>{links.map((l, i) => (<>{i > 0 && <br />}<a href={l.url}>{l.label}</a></>))}</p>
+        </div>
+      </section>
+    </div>
 
-      <p><span class="prompt">harry@london ~ $</span> <span class="cursor" aria-hidden="true"></span></p>
+    <p class="cmdline static-cursor"><span class="prompt">{prompt}</span> <span class="cursor" aria-hidden="true"></span></p>
+  </div>
 </Base>

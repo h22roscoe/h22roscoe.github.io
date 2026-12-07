@@ -1,0 +1,89 @@
+// Single source of truth for the homepage and the interactive terminal.
+
+export interface Project {
+  name: string;
+  url: string;
+  desc: string;
+  lang: string;
+  details: string[];
+}
+
+export interface Job {
+  when: string;
+  where: string;
+  role: string;
+  blurb: string[];
+}
+
+export const whoami = "Harry Roscoe. Senior Haskell engineer in London.";
+
+export const about = [
+  "I'm a software engineer in London who likes functional programming, distributed systems and building things that are fun to use.",
+  "These days I write Haskell at Artificial Labs. Before that I spent seven years at Unlikely AI, joining as the founding employee and seeing it grow to 60+ people.",
+  "Outside of work: running, playing football, video games (League of Legends and Geoguessr) and a lot of food.",
+];
+
+export const experience: Job[] = [
+  {
+    when: "Sep 2025 – now",
+    where: "Artificial Labs",
+    role: "Senior Haskell Engineer",
+    blurb: ["Writing Haskell at a London insurtech."],
+  },
+  {
+    when: "Jul 2018 – Aug 2025",
+    where: "Unlikely AI",
+    role: "Founding engineer → Senior Software Engineer",
+    blurb: [
+      "Employee #1 at a stealth deep-tech startup, joining straight out of my Masters. Helped it grow to 60+ people and raise $20M.",
+      "Built core parts of its accurate, trustworthy and explainable neurosymbolic AI platform: the reasoning engine, natural-language translation services and the infrastructure underneath.",
+      "Also built the solving engine and OCR scanning behind Crossword Genius, and shipped its Android app.",
+    ],
+  },
+  {
+    when: "2014 – 2018",
+    where: "Imperial College London",
+    role: "MEng Computing, First Class",
+    blurb: ["Masters project: a cryptic crossword clue solver, later part of a published paper."],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    name: "glurve",
+    url: "https://github.com/h22roscoe/glurve",
+    desc: "Curve Fever in Gleam",
+    lang: "Gleam",
+    details: ["Achtung, die Kurve! (Curve Fever), written in Gleam."],
+  },
+  {
+    name: "hurve",
+    url: "https://github.com/h22roscoe/hurve",
+    desc: "Curve Fever in Haskell",
+    lang: "Haskell",
+    details: ["The same game again, this time written in Haskell."],
+  },
+  {
+    name: "crossword-solver",
+    url: "https://github.com/h22roscoe/crossword-solver",
+    desc: "Cryptic crossword solver (Masters project)",
+    lang: "Haskell",
+    details: [
+      "Solves cryptic crossword clues using NLP and parse-tree analysis.",
+      "Later contributed to a published academic paper, and to Crossword Genius.",
+    ],
+  },
+  {
+    name: "multipaxos",
+    url: "https://github.com/h22roscoe/multipaxos",
+    desc: "Multi-Paxos in Erlang",
+    lang: "Erlang",
+    details: ["An implementation of the Multi-Paxos consensus protocol, for fun."],
+  },
+];
+
+export const links = [
+  { label: "github.com/h22roscoe", url: "https://github.com/h22roscoe" },
+  { label: "linkedin.com/in/harryroscoe", url: "https://www.linkedin.com/in/harryroscoe/" },
+  { label: "cv", url: "/cv" },
+];
