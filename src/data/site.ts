@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     name: "musicleaguebot",
     url: "https://github.com/h22roscoe/musicleaguebot",
-    desc: "Music League as a Slack app, in daily use at work",
+    desc: "Music League as a Slack app, in active use at work",
     lang: "Python",
     details: [
       "Runs Music League inside a Slack channel: anonymous submissions, round-based voting, reminders and leaderboards.",
