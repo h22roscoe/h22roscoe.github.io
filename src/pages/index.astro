@@ -44,5 +44,23 @@ const prompt = "harry@london ~ $";
     </div>
 
     <p class="cmdline static-cursor"><span class="prompt">{prompt}</span> <span class="cursor" aria-hidden="true"></span></p>
+
+    <form id="prompt-form" class="cmdline" hidden autocomplete="off">
+      <label class="prompt" for="cmd" id="prompt-label">{prompt}</label>
+      <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-label="Terminal command" />
+    </form>
+
+    <nav class="hints" id="hints" hidden aria-label="Suggested commands">
+      <span class="dim">try:</span>
+      <button type="button" data-cmd="help">help</button>
+      <button type="button" data-cmd="ls">ls</button>
+      <button type="button" data-cmd="cat about.txt">cat about.txt</button>
+      <button type="button" data-cmd="cv">cv</button>
+    </nav>
   </div>
 </Base>
+
+<script>
+  import { initTerminal } from "../scripts/terminal";
+  initTerminal();
+</script>
