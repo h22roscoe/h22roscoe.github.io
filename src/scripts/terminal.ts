@@ -327,7 +327,39 @@ class Terminal {
   }
 }
 
-export function initTerminal() {
+// ---------------------------------------------------------------------------
+// Intro animation: type out the pre-rendered commands once per session
+// ---------------------------------------------------------------------------
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function intro(blocks: HTMLElement[], skipped: () => boolean) {
+  const typed = blocks.map((b) => b.querySelector<HTMLElement>(".typed")!);
+  const texts = typed.map((t) => t.textContent ?? "");
+  blocks.forEach((b) => b.classList.add("pending"));
+  for (let i = 0; i < blocks.length; i++) {
+    if (skipped()) break;
+    const b = blocks[i];
+    typed[i].textContent = "";
+    b.classList.remove("pending");
+    b.classList.add("typing");
+    for (const ch of texts[i]) {
+      if (skipped()) break;
+      typed[i].textContent += ch;
+      await sleep(40 + Math.random() * 50);
+    }
+    typed[i].textContent = texts[i];
+    await sleep(skipped() ? 0 : 180);
+    b.classList.remove("typing");
+    await sleep(skipped() ? 0 : 320);
+  }
+  blocks.forEach((b, i) => {
+    b.classList.remove("pending", "typing");
+    typed[i].textContent = texts[i];
+  });
+}
+
+export async function initTerminal() {
   const root = document.getElementById("term");
   const history = document.getElementById("history");
   const form = document.getElementById("prompt-form") as HTMLFormElement | null;
@@ -338,6 +370,20 @@ export function initTerminal() {
 
   const term = new Terminal(root, history, form, input, label);
   root.querySelector(".static-cursor")?.remove();
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = sessionStorage.getItem("introSeen") === "1";
+  if (!reduced && !seen) {
+    let skip = false;
+    const onSkip = () => (skip = true);
+    window.addEventListener("keydown", onSkip, { once: true });
+    window.addEventListener("pointerdown", onSkip, { once: true });
+    const blocks = Array.from(history.querySelectorAll<HTMLElement>(":scope > .block"));
+    await intro(blocks, () => skip);
+    window.removeEventListener("keydown", onSkip);
+    window.removeEventListener("pointerdown", onSkip);
+    sessionStorage.setItem("introSeen", "1");
+  }
 
   form.hidden = false;
   hints.hidden = false;

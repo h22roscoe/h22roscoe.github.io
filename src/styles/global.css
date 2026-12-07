@@ -47,6 +47,18 @@ a { color: var(--link); }
 .out > :first-child { margin-top: 0; }
 .err { color: #ff7b72; }
 
+.block.pending { display: none; }
+.block.typing .out { display: none; }
+.block.typing .typed::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--fg);
+}
+
 #prompt-form { display: flex; gap: 1ch; align-items: baseline; }
 #prompt-form[hidden] { display: none; }
 #prompt-form .prompt { white-space: nowrap; }
