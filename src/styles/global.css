@@ -37,3 +37,7 @@ a { color: var(--link); }
 @media (prefers-reduced-motion: reduce) {
   .cursor { animation: none; }
 }
+
+.job { margin-bottom: 1.25rem; }
+.job p { margin: 0.2rem 0; }
+.job .blurb { padding-left: 2ch; color: var(--fg); }
