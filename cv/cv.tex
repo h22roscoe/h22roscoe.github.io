@@ -63,8 +63,8 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{2pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-2pt}]
 
 % Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
@@ -84,7 +84,7 @@
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
+  \vspace{2pt}\item
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & \textbf{\small #2} \\
       \textit{\small#3} & \textit{\small #4} \\
@@ -113,7 +113,7 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
 
 % Phone number only appears when the (gitignored) private.tex is present
 \newcommand{\phoneEntry}{}
@@ -189,7 +189,7 @@
       {Imperial College London}{Oct. 2014 -- June 2018}
       {MEng Computing}{London, UK}
     \vspace{-8pt}
-    \begin{itemize}[itemsep=-5pt, parsep=3pt]
+    \begin{itemize}[itemsep=-3pt, parsep=3pt]
         \item\small 1st class honours (80\%) overall
         \item Dean's list for academic achievement in 3rd year (Top 10\% of the year)
         \item Developed a novel algorithm for solving cryptic crossword clues using natural language processing and parse tree analysis, later contributing to a published academic paper
@@ -216,21 +216,14 @@
 %  \vspace{-16pt}
 
 \section{Technical Skills}
-\vspace{-2pt}
-\begin{multicols}{2}
-    \small{\textbf{Programming Languages:} \\
-    \textbf{Expert:} Python, Java, JavaScript/TypeScript \\
-    \textbf{Proficient:} C/C++, C\#, Kotlin, Haskell \\
-    \textbf{Familiar:} Prolog, Erlang \\
-
-    \columnbreak
-
-    \textbf{Technologies \& Frameworks:} \\
-    \textbf{Cloud \& Infrastructure:} AWS, Terraform, Docker, Linux \\
-    \textbf{Databases:} MySQL, MongoDB, Elasticsearch \\
-    \textbf{Web Development:} FastAPI, React, NestJS \\}
-\end{multicols}
-\vspace{-12pt}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Haskell, Python, Java, TypeScript \textit{(expert)}; Kotlin, C/C++, C\#, Erlang, Prolog} \\
+     \textbf{Infrastructure}{: AWS, Terraform, Docker, Linux} \\
+     \textbf{Data \& Web}{: PostgreSQL, MySQL, MongoDB, Elasticsearch, FastAPI, React} \\
+    }}
+ \end{itemize}
+ \vspace{-14pt}
 
 %-----------PERSONAL PROJECTS-----------
 \section{Personal Projects}
@@ -249,7 +242,7 @@
             \resumeItem{Independently developed and launched an Android version of Crossword Genius application using React Native, TypeScript, and Expo}
             \resumeItem{Implemented feature parity with iOS version, including crossword solving and document scanning capabilities}
           \resumeItemListEnd
-          \vspace{-15pt}
+          \vspace{-10pt}
       % \resumeProjectHeading
       %     {\textbf{Spotify Split by Genre} $|$ \emph{Ruby, Spotify API}}{November 2020}
       %     \resumeItemListStart
@@ -259,7 +252,7 @@
     \resumeSubHeadingListEnd
 
 
- \vspace{-10pt}
+ \vspace{-4pt}
 
 %-----------INVOLVEMENT---------------
 \section{Interests and Hobbies}

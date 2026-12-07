@@ -1,4 +1,5 @@
 ---
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import Base from "../layouts/Base.astro";
@@ -11,17 +12,22 @@ const pages = fs.existsSync(dir)
       .filter((f) => /^page-\d+\.svg$/.test(f))
       .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)))
   : [];
-const pdf = "/cv/harry-roscoe-cv.pdf";
+// Content hash as a query string so browsers never show a stale render
+// (GitHub Pages serves with max-age=600 and the filenames never change).
+const v = (f: string) =>
+  crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, f))).digest("hex").slice(0, 10);
+const pdfFile = "harry-roscoe-cv.pdf";
+const pdf = fs.existsSync(path.join(dir, pdfFile)) ? `/cv/${pdfFile}?v=${v(pdfFile)}` : `/cv/${pdfFile}`;
 ---
 <Base title="CV · Harry Roscoe" description="Harry Roscoe's CV.">
   <p><a href="/" class="prompt">harry@london ~ $</a> open cv.pdf</p>
-  <p><a href={pdf} download>↓ download harry-roscoe-cv.pdf</a></p>
+  <p><a href={pdf} download={pdfFile}>↓ download harry-roscoe-cv.pdf</a></p>
   {pages.length === 0 ? (
     <p class="dim">No CV build found. Run <code>npm run cv</code> first.</p>
   ) : (
     <div class="cv-pages">
       {pages.map((p, i) => (
-        <img class="cv-page" src={`/cv/${p}`} alt={`Harry Roscoe CV, page ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+        <img class="cv-page" src={`/cv/${p}?v=${v(p)}`} alt={`Harry Roscoe CV, page ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
       ))}
     </div>
   )}
