@@ -94,4 +94,7 @@ a { color: var(--link); }
 
 .out p { margin: 0.15rem 0; }
 .out ul { margin: 0.25rem 0; }
+.neofetch { display: flex; flex-wrap: wrap; gap: 0.5rem 3ch; margin: 0.25rem 0; }
+.neofetch pre { margin: 0; font: inherit; line-height: 1.4; white-space: pre-wrap; }
 .pad { white-space: pre; }
+.nf-logo { color: var(--accent); font-weight: bold; }

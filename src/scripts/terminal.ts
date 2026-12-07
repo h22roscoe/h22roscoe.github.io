@@ -198,13 +198,58 @@ const commands: Record<string, Command> = {
     },
   },
   cv: { help: "view my cv", run: (c) => commands.open.run({ ...c, args: ["cv"] }) },
+  neofetch: {
+    help: "system info",
+    run: ({ out }) => {
+      const logo = [
+        "\\\\       ",
+        " \\\\      ",
+        "  \\\\     ",
+        " //\\\\    ",
+        "//  \\\\   ",
+        "     \\\\  ",
+      ].join("\n");
+      const info: [string, string][] = [
+        ["", "harry@london"],
+        ["", "------------"],
+        ["OS", "nix-darwin"],
+        ["Editor", "Helix"],
+        ["Langs", "Haskell, Gleam, Erlang, TypeScript"],
+        ["Work", "Artificial Labs"],
+        ["Uptime", `${new Date().getFullYear() - 2018} years shipping software`],
+        ["Hobbies", "running, football, League of Legends, Geoguessr"],
+      ];
+      const wrap = el("div", "neofetch");
+      const info_ = el("pre", "nf-info");
+      for (const [k, v] of info) {
+        if (k) info_.append(el("span", "prompt", `${k}: `));
+        info_.append(v, "\n");
+      }
+      wrap.append(el("pre", "nf-logo", logo), info_);
+      out.append(wrap);
+    },
+  },
   history: {
     run: ({ out, term }) => term.hist.forEach((h, i) => line(out, dim(String(i + 1).padStart(4, " ")), "  ", h)),
   },
   echo: { run: ({ out, args }) => void line(out, args.join(" ")) },
   date: { run: ({ out }) => void line(out, new Date().toString()) },
   clear: { help: "clear the screen", run: ({ term }) => term.clear() },
+  // Easter eggs
+  sudo: { run: ({ out }) => void line(out, "harry is not in the sudoers file. This incident will be reported.") },
+  vim: { run: ({ out }) => void line(out, "You are now trapped in vim. Type ", cmdButton(":q", ":q"), " to escape. (I use Helix, by the way.)") },
+  ":q": { run: ({ out }) => void line(out, dim("Phew. You escaped vim.")) },
+  hx: { run: ({ out }) => void line(out, "Good choice.") },
+  rm: { run: ({ out }) => void line(out, "Nice try.") },
+  exit: { run: ({ out }) => void line(out, "There is no escape. (Closing the tab works, though.)") },
+  "nix-shell": { run: ({ out }) => void line(out, dim("warning: "), "you meant ", cmdButton("nix develop", "nix develop"), ", right?") },
+  nix: {
+    run: ({ out }) =>
+      void line(out, dim("copying path '/nix/store/7x8k…-harry-1.0' from 'https://cache.nixos.org'… "), "done. You now have Harry in your closure."),
+  },
 };
+commands.vi = commands.nvim = commands.vim;
+commands.helix = commands.hx;
 commands.ll = commands.ls;
 
 // ---------------------------------------------------------------------------
