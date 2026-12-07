@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
 
 const projects = [
   { name: "glurve", url: "https://github.com/h22roscoe/glurve", desc: "Curve Fever in Gleam" },
@@ -33,17 +33,7 @@ const experience = [
   },
 ];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Harry Roscoe</title>
-    <meta name="description" content="Harry's corner of the internet." />
-  </head>
-  <body>
-    <main>
+<Base>
       <p><span class="prompt">harry@london ~ $</span> whoami</p>
       <p>Harry Roscoe. Senior Haskell engineer in London.</p>
 
@@ -63,9 +53,7 @@ const experience = [
       </ul>
 
       <p><span class="prompt">harry@london ~ $</span> cat links.txt</p>
-      <p><a href="https://github.com/h22roscoe">github.com/h22roscoe</a><br /><a href="https://www.linkedin.com/in/harryroscoe/">linkedin.com/in/harryroscoe</a></p>
+      <p><a href="https://github.com/h22roscoe">github.com/h22roscoe</a><br /><a href="https://www.linkedin.com/in/harryroscoe/">linkedin.com/in/harryroscoe</a><br /><a href="/cv">cv</a></p>
 
       <p><span class="prompt">harry@london ~ $</span> <span class="cursor" aria-hidden="true"></span></p>
-    </main>
-  </body>
-</html>
+</Base>

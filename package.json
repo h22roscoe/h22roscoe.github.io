@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "cv": "nix build path:.#cv -o result-cv && rm -rf public/cv && mkdir -p public/cv && cp result-cv/* public/cv/ && chmod u+w public/cv/*"
   },
   "dependencies": {
     "astro": "^7.4.14"

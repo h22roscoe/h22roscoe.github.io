@@ -1,0 +1,40 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Base from "../layouts/Base.astro";
+
+// Built from cv/cv.tex by `nix build .#cv` (see flake.nix / `npm run cv`).
+const dir = path.join(process.cwd(), "public", "cv");
+const pages = fs.existsSync(dir)
+  ? fs
+      .readdirSync(dir)
+      .filter((f) => /^page-\d+\.svg$/.test(f))
+      .sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5)))
+  : [];
+const pdf = "/cv/harry-roscoe-cv.pdf";
+---
+<Base title="CV · Harry Roscoe" description="Harry Roscoe's CV.">
+  <p><a href="/" class="prompt">harry@london ~ $</a> open cv.pdf</p>
+  <p><a href={pdf} download>↓ download harry-roscoe-cv.pdf</a></p>
+  {pages.length === 0 ? (
+    <p class="dim">No CV build found. Run <code>npm run cv</code> first.</p>
+  ) : (
+    <div class="cv-pages">
+      {pages.map((p, i) => (
+        <img class="cv-page" src={`/cv/${p}`} alt={`Harry Roscoe CV, page ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} />
+      ))}
+    </div>
+  )}
+</Base>
+
+<style>
+  main:has(.cv-pages) { max-width: 900px; }
+  .cv-pages { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+  .cv-page {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px #30363d, 0 12px 40px rgb(0 0 0 / 0.5);
+  }
+</style>

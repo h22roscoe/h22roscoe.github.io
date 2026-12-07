@@ -1,0 +1,274 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+%
+% Private details (phone number) live in cv/private.tex, which is gitignored
+% because this repo is public. If it exists, the header includes the phone
+% number; the website build never has it. private.tex contains e.g.:
+%   \renewcommand{\phoneEntry}{\raisebox{-0.1\height}\faPhone\ +44 ... ~ }
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.1in}
+\addtolength{\evensidemargin}{0.5in}
+\addtolength{\textwidth}{0.5in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.8in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Phone number only appears when the (gitignored) private.tex is present
+\newcommand{\phoneEntry}{}
+\IfFileExists{private.tex}{\input{private.tex}}{}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Harry A.R. Roscoe} \\ \vspace{1pt}
+    Senior Software Engineer, London \\ \vspace{1pt}
+    \small \phoneEntry\href{mailto:h22roscoe@gmail.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{h22roscoe@gmail.com}} ~
+    \href{https://www.linkedin.com/in/harryroscoe/}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin.com/in/harryroscoe}}  ~
+    \href{https://github.com/h22roscoe}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/h22roscoe}}
+    \vspace{-8pt}
+\end{center}
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Artificial Labs}{September 2025 -- Present}
+      {Senior Haskell Engineer}{London, UK}
+      % TODO: add bullet points for Artificial Labs
+    \vspace{2pt}
+
+    \resumeSubheading
+      {Unlikely.ai}{July 2018 -- August 2025}
+      {Senior Software Engineer (2021 - 2025) and founding employee}{London, UK}
+      \resumeItemListStart
+        \resumeItem{Architected and implemented core components of a pioneering neurosymbolic technology platform that secured \$20M in venture funding and facilitated 15x team growth (from 4 to 60 engineers) (Tech used: Java, MongoDB, Elasticsearch, Docker)}
+        % \resumeItem{Designed and engineered a high-performance backend-for-frontend API service for a CV/Job spec matching application, built on top of the above tech. (Tech used: TypeScript, NestJS, Node.js, MongoDB, Mongoose)}
+        \resumeItem{Led enterprise infrastructure migration to multi-AWS account architecture using Terraform, resulting in an annual cost reduction of \$600k while simultaneously improving CI/CD pipeline efficiency (Tech used: Terraform)}
+        \resumeItem{Engineered high-performance backend API services for the neurosymbolic technology platform, including the natural language translation service and the core reasoning engine (Tech used: Java, Kotlin, MongoDB, Elasticsearch)}
+        \resumeItem{Designed and implemented an adaptive OCR system for crossword scanning that continuously improves recognition accuracy through machine learning techniques (Tech used: Python, FastAPI, MySQL)}
+        % \resumeItem{Engineered high-performance backend API services for Crossword Genius application, supporting subscription management and content delivery for thousands of monthly active users (Tech used: Python, FastAPI, SQLAlchemy, MySQL)}
+        \resumeItem{Mentored junior engineers on best practices for continuous deployment and API design, establishing CI standards adopted company-wide (Tech used: Github Actions, Bazel)}
+        \resumeItem{Spearheaded database migration from AWS RDS to optimized local replica instances, achieving 100\% performance improvement in clue-solving capabilities}
+        \resumeItem{Developed a self-improving system architecture enabling continuous learning capabilities for the core clue-solving engine, resulting in measurable accuracy improvements over time (Tech used: Python, C++, MySQL)}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Moore Europe Capital Management}{April 2017 -- September 2017}
+      {Software Engineering Intern}{London, UK}
+      \resumeItemListStart
+        \resumeItem{Redesigned bond data processing pipeline to standardize diverse input sources into a unified data format, enabling seamless integration with front-end services (Tech used: Java, React, Typescript)}
+        \resumeItem{Engineered a configurable PDF extraction system that accurately processed financial reports with varying formats, supporting a team-developed NLP solution for semantic analysis of market reports (Team size: 4) (Tech used: Java, React, Typescript)}
+        % \resumeItem{Refactored a batch script that takes SEDOL identifiers from an internal database and uses those to query the OpenFIGI API. This resulted in a 70\% reduction in lines of code and a clearer separation of concerns which made use of a clear and expressive high-level API. (Tech used: Python)}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Atkins}{July 2016 -- August 2016}
+      {Software Engineering Intern}{Aldershot, UK}
+      \resumeItemListStart
+        \resumeItem{Contributed to the development of a mission-critical facial recognition and passport verification system for Heathrow Airport (Team size: 4) (Tech used: C\#)}
+        % \resumeItem{Established comprehensive unit testing framework for previously untested codebase, significantly improving code reliability and enabling continuous integration via Jenkins (Tech used: C\#, Jenkins)}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Imperial College London}{Oct. 2014 -- June 2018}
+      {MEng Computing}{London, UK}
+    \vspace{-8pt}
+    \begin{itemize}[itemsep=-5pt, parsep=3pt]
+        \item\small 1st class honours (80\%) overall
+        \item Dean's list for academic achievement in 3rd year (Top 10\% of the year)
+        \item Developed a novel algorithm for solving cryptic crossword clues using natural language processing and parse tree analysis, later contributing to a published academic paper
+    \end{itemize}
+    % \vspace{-8pt}
+    % \resumeSubheading
+    %   {Stoke Newington School and Sixth Form}{2007 -- 2014}
+    %   {Maths (A*), Further Maths (A*), Physics (A), Biology (A)}{London, UK}
+
+    \resumeSubHeadingListEnd
+ \vspace{-16pt}
+
+
+%
+%-----------PROGRAMMING SKILLS-----------
+% \section{Technical Skills}
+%  \begin{itemize}[leftmargin=0.15in, label={}]
+%     \small{\item{
+%      \textbf{Strong languages}{: Python, Java, JavaScript/TypeScript, SQL, Haskell} \\
+%      \textbf{Less familiar}{: C/C++, C\#, Ruby, Prolog, Erlang} \\
+%      \textbf{Technologies/Frameworks}{: Linux, Docker, MySQL, MongoDB, Elasticsearch, FastAPI} \\
+%     }}
+%  \end{itemize}
+%  \vspace{-16pt}
+
+\section{Technical Skills}
+\vspace{-2pt}
+\begin{multicols}{2}
+    \small{\textbf{Programming Languages:} \\
+    \textbf{Expert:} Python, Java, JavaScript/TypeScript \\
+    \textbf{Proficient:} C/C++, C\#, Kotlin, Haskell \\
+    \textbf{Familiar:} Prolog, Erlang \\
+
+    \columnbreak
+
+    \textbf{Technologies \& Frameworks:} \\
+    \textbf{Cloud \& Infrastructure:} AWS, Terraform, Docker, Linux \\
+    \textbf{Databases:} MySQL, MongoDB, Elasticsearch \\
+    \textbf{Web Development:} FastAPI, React, NestJS \\}
+\end{multicols}
+\vspace{-12pt}
+
+%-----------PERSONAL PROJECTS-----------
+\section{Personal Projects}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+      % \resumeProjectHeading
+      %     {\textbf{Fantasy Football Web App} $|$ \emph{MongoDB, Angular, Express, Node}}{January 2021}
+      %     \resumeItemListStart
+      %       \resumeItem{Developed a web app for the Imperial College football team that allowed us to track the points each player earned throughout the season.}
+      %       \resumeItem{Players in the team could pick a team of 11 other registered players within certain price and team restrictions.}
+      %     \resumeItemListEnd
+      %     \vspace{-25pt}
+        \resumeProjectHeading
+          {\textbf{Crossword Genius for Android} $|$ \emph{React Native, Typescript, Expo}}{April 2024}
+          \resumeItemListStart
+            \resumeItem{Independently developed and launched an Android version of Crossword Genius application using React Native, TypeScript, and Expo}
+            \resumeItem{Implemented feature parity with iOS version, including crossword solving and document scanning capabilities}
+          \resumeItemListEnd
+          \vspace{-15pt}
+      % \resumeProjectHeading
+      %     {\textbf{Spotify Split by Genre} $|$ \emph{Ruby, Spotify API}}{November 2020}
+      %     \resumeItemListStart
+      %       \resumeItem{Developed a small script that allowed me to split up my Spotify playlist by genre}
+      %       \resumeItem{Allowed me to experiment with a new language and API}
+      %     \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+
+ \vspace{-10pt}
+
+%-----------INVOLVEMENT---------------
+\section{Interests and Hobbies}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+    \textbf{Travel}{: Explored 23 countries across Europe, Asia and the Americas, with particular interest in food} \\
+     \textbf{Sport}{: Competitive runner (completed Hackney Half Marathon), qualified football referee and coach} \\
+     \textbf{Video games}{: \href{https://www.leagueoflegends.com/en-gb/}{League of Legends}, \href{https://en.wikipedia.org/wiki/FIFA_(video_game_series)}{FIFA}, \href{https://www.geoguessr.com/}{Geoguessr}.} \\
+     % \textbf{Food}{: I jointly run a small food page on Instagram \href{https://www.instagram.com/joinusfortea/?hl=en}{@joinusfortea}}
+    }}
+ \end{itemize}
+
+\end{document}
