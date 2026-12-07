@@ -50,6 +50,16 @@ export const experience: Job[] = [
 
 export const projects: Project[] = [
   {
+    name: "musicleaguebot",
+    url: "https://github.com/h22roscoe/musicleaguebot",
+    desc: "Music League as a Slack app, in daily use at work",
+    lang: "Python",
+    details: [
+      "Runs Music League inside a Slack channel: anonymous submissions, round-based voting, reminders and leaderboards.",
+      "In active use in the music channel at work. Bolt for Python, APScheduler and Postgres, deployed on Fly.",
+    ],
+  },
+  {
     name: "glurve",
     url: "https://github.com/h22roscoe/glurve",
     desc: "Curve Fever in Gleam",
@@ -72,13 +82,6 @@ export const projects: Project[] = [
       "Solves cryptic crossword clues using NLP and parse-tree analysis.",
       "Later contributed to a published academic paper, and to Crossword Genius.",
     ],
-  },
-  {
-    name: "multipaxos",
-    url: "https://github.com/h22roscoe/multipaxos",
-    desc: "Multi-Paxos in Erlang",
-    lang: "Erlang",
-    details: ["An implementation of the Multi-Paxos consensus protocol, for fun."],
   },
 ];
 
