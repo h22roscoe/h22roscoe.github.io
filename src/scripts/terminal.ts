@@ -213,7 +213,7 @@ const commands: Record<string, Command> = {
       const playable = projects.filter((x) => x.play);
       const proj = args[0] ? playable.find((x) => x.name === args[0]) : playable[0];
       if (!proj?.play) {
-        return term.error(out, `play: ${args[0]}: not a game. Try ${playable.map((x) => x.name).join(", ")}.`);
+        return term.error(out, `play: ${args[0]}: not a game. Try ${playable.map((x) => x.name).join(" or ")}.`);
       }
       line(out, dim("launching "), link(proj.play, proj.play), dim("…"));
       window.open(proj.play, "_blank", "noopener");
