@@ -6,6 +6,10 @@ export interface Project {
   desc: string;
   lang: string;
   details: string[];
+  /** Where to play it, for things you can use in a browser. */
+  play?: string;
+  /** Shown with the project's details. */
+  image?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface Job {
@@ -62,9 +66,19 @@ export const projects: Project[] = [
   {
     name: "glurve",
     url: "https://github.com/h22roscoe/glurve",
-    desc: "Curve Fever in Gleam",
+    desc: "Multiplayer Curve Fever in Gleam, playable in your browser",
     lang: "Gleam",
-    details: ["Achtung, die Kurve! (Curve Fever), written in Gleam."],
+    details: [
+      "A multiplayer take on Achtung, die Kurve! (Curve Fever). Make a room, send its name to friends and outlast everyone: you score a point each time someone else crashes, and the first to the target wins.",
+      "The game runs on the server, in Gleam with Lustre server components. One process per round steps the simulation and sends every screen a small update each frame, so everyone sees the same board. Deployed on Fly.",
+    ],
+    play: "https://glurve-fever.fly.dev",
+    image: {
+      src: "/projects/glurve.png",
+      alt: "Glurve Fever: steer your curve, leave a trail and outlast everyone. A multiplayer game in your browser, written in Gleam.",
+      width: 1200,
+      height: 630,
+    },
   },
   {
     name: "hurve",

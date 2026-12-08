@@ -112,8 +112,17 @@ function catFile(out: Out, p: Path, term: Terminal) {
   const proj = projects.find((x) => `projects/${projectFile(x.name)}` === name);
   if (proj) {
     line(out, strong(`# ${proj.name}`), " ", dim(`[${proj.lang}]`));
+    if (proj.image) {
+      const img = el("img", "shot");
+      img.src = proj.image.src;
+      img.alt = proj.image.alt;
+      img.width = proj.image.width;
+      img.height = proj.image.height;
+      out.append(img);
+    }
     proj.details.forEach((d) => line(out, d));
-    line(out, link(proj.url.replace("https://", ""), proj.url));
+    if (proj.play) line(out, dim("play: "), link(proj.play.replace("https://", ""), proj.play));
+    line(out, dim("source: "), link(proj.url.replace("https://", ""), proj.url));
     return;
   }
   term.error(out, `cat: ${name}: No such file or directory`);
@@ -198,6 +207,18 @@ const commands: Record<string, Command> = {
     },
   },
   cv: { help: "view my cv", run: (c) => commands.open.run({ ...c, args: ["cv"] }) },
+  play: {
+    help: "play one of my games",
+    run: ({ out, args, term }) => {
+      const playable = projects.filter((x) => x.play);
+      const proj = args[0] ? playable.find((x) => x.name === args[0]) : playable[0];
+      if (!proj?.play) {
+        return term.error(out, `play: ${args[0]}: not a game. Try ${playable.map((x) => x.name).join(", ")}.`);
+      }
+      line(out, dim("launching "), link(proj.play, proj.play), dim("…"));
+      window.open(proj.play, "_blank", "noopener");
+    },
+  },
   neofetch: {
     help: "system info",
     run: ({ out }) => {
