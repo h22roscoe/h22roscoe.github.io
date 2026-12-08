@@ -4,7 +4,7 @@ import { whoami, experience, projects, links } from "../data/site";
 
 const prompt = "harry@london ~ $";
 // The first project with a picture gets a closer look on the homepage.
-const featured = projects.find((p) => p.image);
+const featured = projects.find((p) => p.featured);
 ---
 <Base>
   <div id="term" class="term">

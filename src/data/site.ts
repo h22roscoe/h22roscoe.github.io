@@ -10,6 +10,8 @@ export interface Project {
   play?: string;
   /** Shown with the project's details. */
   image?: { src: string; alt: string; width: number; height: number };
+  /** Shown in full on the homepage, after `ls projects/`. */
+  featured?: boolean;
 }
 
 export interface Job {
@@ -82,13 +84,24 @@ export const projects: Project[] = [
       width: 1200,
       height: 630,
     },
+    featured: true,
   },
   {
     name: "hurve",
     url: "https://github.com/h22roscoe/hurve",
-    desc: "Curve Fever in Haskell",
+    desc: "Multiplayer Curve Fever in Haskell, playable in your browser",
     lang: "Haskell",
-    details: ["The same game again, this time written in Haskell."],
+    details: [
+      "The same game again, written in Haskell. Make a room, share its link and outlast everyone: each crash scores a point for the players still going, and the first to the target, two clear, wins.",
+      "The server runs every room at 60 ticks a second on Servant and WebSockets, sending each player only the trail painted since the last tick. The scoring rules are pure functions with tests. Deployed on Fly.",
+    ],
+    play: "https://hurve-fever.fly.dev",
+    image: {
+      src: "/projects/hurve.png",
+      alt: "hurve: steer your curve, leave a trail and outlast everyone. A multiplayer game in your browser, written in Haskell.",
+      width: 1200,
+      height: 630,
+    },
   },
   {
     name: "crossword-solver",
