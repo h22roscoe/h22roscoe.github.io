@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import { whoami, experience, projects, links } from "../data/site";
 
 const prompt = "harry@london ~ $";
+// The first project with a picture gets a closer look on the homepage.
+const featured = projects.find((p) => p.image);
 ---
 <Base>
   <div id="term" class="term">
@@ -29,11 +31,30 @@ const prompt = "harry@london ~ $";
         <div class="out">
           <ul>
             {projects.map((p) => (
-              <li><a href={p.url}>{p.name}</a> <span class="dim">— {p.desc}</span></li>
+              <li><a href={p.url}>{p.name}</a> <span class="dim">— {p.desc}</span>{p.play && <> <span class="dim">·</span> <a href={p.play}>play</a></>}</li>
             ))}
           </ul>
         </div>
       </section>
+
+      {featured && (
+        <section class="block">
+          <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">cat projects/{featured.name}.md</span></p>
+          <div class="out">
+            <p><strong># {featured.name}</strong> <span class="dim">[{featured.lang}]</span></p>
+            {featured.image && (
+              <a href={featured.play ?? featured.url}>
+                <img class="shot" src={featured.image.src} alt={featured.image.alt} width={featured.image.width} height={featured.image.height} loading="lazy" />
+              </a>
+            )}
+            {featured.details.map((d) => <p>{d}</p>)}
+            <p>
+              {featured.play && <><a href={featured.play}>play it</a> <span class="dim">·</span> </>}
+              <a href={featured.url}>source</a>
+            </p>
+          </div>
+        </section>
+      )}
 
       <section class="block">
         <p class="cmdline"><span class="prompt">{prompt}</span> <span class="typed">cat links.txt</span></p>
@@ -56,6 +77,7 @@ const prompt = "harry@london ~ $";
       <button type="button" data-cmd="ls">ls</button>
       <button type="button" data-cmd="cat about.txt">cat about.txt</button>
       <button type="button" data-cmd="neofetch">neofetch</button>
+      <button type="button" data-cmd="play glurve">play glurve</button>
       <button type="button" data-cmd="cv">cv</button>
     </nav>
   </div>
