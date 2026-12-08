@@ -61,26 +61,26 @@ export const projects: Project[] = [
   {
     name: "musicleaguebot",
     url: "https://github.com/h22roscoe/musicleaguebot",
-    desc: "Music League as a Slack app, in active use at work",
+    desc: "Music League in Slack",
     lang: "Python",
     details: [
-      "Runs Music League inside a Slack channel: anonymous submissions, round-based voting, reminders and leaderboards.",
-      "In active use in the music channel at work. Bolt for Python, APScheduler and Postgres, deployed on Fly.",
+      "A Slack bot that runs Music League. Everyone submits a song each round, votes anonymously, and the bot keeps the leaderboard.",
+      "We use it in the music channel at work. Python, Postgres, hosted on Fly.",
     ],
   },
   {
     name: "glurve",
     url: "https://github.com/h22roscoe/glurve",
-    desc: "Multiplayer Curve Fever in Gleam, playable in your browser",
+    desc: "Curve Fever in Gleam",
     lang: "Gleam",
     details: [
-      "A multiplayer take on Achtung, die Kurve! (Curve Fever). Make a room, send its name to friends and outlast everyone: you score a point each time someone else crashes, and the first to the target wins.",
-      "The game runs on the server, in Gleam with Lustre server components. One process per round steps the simulation and sends every screen a small update each frame, so everyone sees the same board. Deployed on Fly.",
+      "Achtung, die Kurve! (aka Curve Fever) for up to eight players. You get a point every time someone else crashes.",
+      "The whole game runs on the server using Lustre server components, which send each player a small diff every frame.",
     ],
     play: "https://glurve-fever.fly.dev",
     image: {
       src: "/projects/glurve.png",
-      alt: "Glurve Fever: steer your curve, leave a trail and outlast everyone. A multiplayer game in your browser, written in Gleam.",
+      alt: "The Glurve Fever banner: coloured curves on a dark board",
       width: 1200,
       height: 630,
     },
@@ -89,16 +89,16 @@ export const projects: Project[] = [
   {
     name: "hurve",
     url: "https://github.com/h22roscoe/hurve",
-    desc: "Multiplayer Curve Fever in Haskell, playable in your browser",
+    desc: "Curve Fever in Haskell",
     lang: "Haskell",
     details: [
-      "The same game again, written in Haskell. Make a room, share its link and outlast everyone: each crash scores a point for the players still going, and the first to the target, two clear, wins.",
-      "The server runs every room at 60 ticks a second on Servant and WebSockets, sending each player only the trail painted since the last tick. The scoring rules are pure functions with tests. Deployed on Fly.",
+      "The same game again, this time in Haskell.",
+      "Servant for the lobby, WebSockets for the game. Each room ticks 60 times a second and only sends the trail that changed.",
     ],
     play: "https://hurve-fever.fly.dev",
     image: {
       src: "/projects/hurve.png",
-      alt: "hurve: steer your curve, leave a trail and outlast everyone. A multiplayer game in your browser, written in Haskell.",
+      alt: "The hurve banner: coloured curves on a dark board",
       width: 1200,
       height: 630,
     },
@@ -106,11 +106,11 @@ export const projects: Project[] = [
   {
     name: "crossword-solver",
     url: "https://github.com/h22roscoe/crossword-solver",
-    desc: "Cryptic crossword solver (Masters project)",
+    desc: "Cryptic crossword solver",
     lang: "Haskell",
     details: [
-      "Solves cryptic crossword clues using NLP and parse-tree analysis.",
-      "Later contributed to a published academic paper, and to Crossword Genius.",
+      "My Masters project. It parses cryptic clues and tries to solve them.",
+      "The work went on to a published paper and to Crossword Genius.",
     ],
   },
 ];
