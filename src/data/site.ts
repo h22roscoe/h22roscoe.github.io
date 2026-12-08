@@ -48,7 +48,10 @@ export const experience: Job[] = [
     when: "2014 – 2018",
     where: "Imperial College London",
     role: "MEng Computing, First Class",
-    blurb: ["Masters project: a cryptic crossword clue solver, later part of a published paper."],
+    blurb: [
+      "Dean's List in 3rd year, for finishing in the top 10% of the year.",
+      "Masters project: a cryptic crossword clue solver.",
+    ],
   },
 ];
 
